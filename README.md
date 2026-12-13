@@ -5,8 +5,7 @@ any project, whatever orchestrates it. They cover how agents keep notes, plot,
 write math and LaTeX, write and check code, stay on the research idea, write
 commits and PR comments, and build project pages.
 
-Inspired by [njwfish](https://github.com/njwfish)'s
-[nics-agent-notebooks](https://github.com/mims-harvard/nics-agent-notebooks).
+Inspired by [njwfish](https://github.com/njwfish)'s agent notebook setup.
 
 ## Install
 
