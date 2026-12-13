@@ -29,12 +29,22 @@ so edits apply at once. Rerun `install` only when a skill is added or removed.
 It links new skills, drops links to removed ones and leaves anything else in
 those folders alone.
 
-## Layout
+## Skills
+
+| Skill | Covers |
+|---|---|
+| [viz](skills/viz/SKILL.md) | plots and figures: style, what to plot, saving |
+| [latex](skills/latex/SKILL.md) | writeups and math: notation, macros, proofs, rendering |
+| [code](skills/code/SKILL.md) | code style and checks, commits, PRs and reviews |
+| [memory](skills/memory/SKILL.md) | the project notebook: finding context, writing notes, staying on the project, curation |
+
+Each skill is one folder, its `SKILL.md` plus any files it uses (style files,
+references) kept beside it:
 
 ```
 skills/<name>/
-  SKILL.md       the skill
-  ...            any files it uses (style files, references), kept beside it
+  SKILL.md
+  ...
 ```
 
 Each skill is self-contained, since an agent sees only its linked folder. A
