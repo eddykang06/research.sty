@@ -2,7 +2,7 @@
 
 My house style for research agents: shared skills every agent I run reads, in
 any project, whatever orchestrates it. They cover how agents keep notes, plot,
-write math and LaTeX, write and check code, stay on the research idea, write
+write and check code, stay on the research idea, write
 commits and PR comments, and build project pages.
 
 Inspired by [njwfish](https://github.com/njwfish)'s agent notebook setup.
@@ -34,7 +34,6 @@ those folders alone.
 | Skill | Covers |
 |---|---|
 | [viz](skills/viz/SKILL.md) | plots and figures: style, what to plot, saving |
-| [latex](skills/latex/SKILL.md) | writeups and math: notation, macros, proofs, rendering |
 | [code](skills/code/SKILL.md) | code style and checks, commits, PRs and reviews |
 | [memory](skills/memory/SKILL.md) | the project notebook: finding context, writing notes, staying on the project, curation |
 
@@ -49,4 +48,4 @@ skills/<name>/
 
 Each skill is self-contained, since an agent sees only its linked folder. A
 file two skills share lives in one of them and the other refers to it by a
-relative path, such as `../latex/research.sty`.
+relative path, such as `../viz/research.mplstyle`.
