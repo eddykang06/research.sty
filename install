@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# install
+# Links every skill in skills/ into the personal skill folders that agents read:
+# ~/.claude/skills (Claude Code) and ~/.agents/skills (Codex). The links point
+# at this checkout, so `git pull` updates the skills in place. Rerun after a
+# skill is added or removed: new skills are linked, links to removed ones are
+# dropped, and anything else already in those folders is left alone.
+set -euo pipefail
+shopt -s nullglob
+
+SRC=$(cd "$(dirname "$0")/skills" && pwd)
+DIRS=("$HOME/.claude/skills" "$HOME/.agents/skills")
+
+# Git Bash copies a folder for `ln -s` unless told to make a real link.
+case $(uname -s) in MINGW*|MSYS*|CYGWIN*) export MSYS=winsymlinks:nativestrict ;; esac
+
+for dst in "${DIRS[@]}"; do
+  mkdir -p "$dst"
+  for l in "$dst"/*; do
+    if [[ -L $l && $(readlink "$l") == "$SRC"/* && ! -f $l/SKILL.md ]]; then
+      rm "$l"; echo "removed $l"
+    fi
+  done
+  for s in "$SRC"/*/; do
+    s=${s%/}
+    [[ -f $s/SKILL.md ]] || continue
+    l=$dst/$(basename "$s")
+    if [[ -L $l && $(readlink "$l") == "$s" ]]; then
+      continue
+    elif [[ -e $l || -L $l ]]; then
+      echo "skipped $l: something else is already there" >&2
+    elif ln -s "$s" "$l" 2>/dev/null; then
+      echo "linked $l"
+    else
+      echo "install: could not link $l. On Windows, run install.ps1 instead." >&2
+      exit 1
+    fi
+  done
+done
+echo "research.sty skills are installed. Start a new agent session to load them."
